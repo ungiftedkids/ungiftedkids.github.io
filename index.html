@@ -34,12 +34,14 @@ header { padding: 34px 0 10px; }
 h1 { margin: 0 0 26px; font-size: clamp(72px, 11.2vw, 156px); transform: rotate(-2.5deg); transform-origin: 0 60%; }
 h1 span { display: block; } h1 .b { font-size: .66em; margin-top: .1em; color: var(--pink); }
 .lede { font-size: 21px; max-width: 30ch; margin: 0; }
-/* the hopscotch: the way to everything on the page */
-.hop { display: block; width: 100%; max-width: 27rem; margin: 0 auto; overflow: visible; }
-.hop .line { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
-.hop a { text-decoration: none; } .hop .fill { fill: transparent; } .hop a:hover .fill, .hop a:focus-visible .fill { fill: rgba(255, 255, 255, .12); }
-.hop .n { font: 400 168px/1 Chalk, cursive; text-anchor: middle; filter: url(#rough); } .hop .w { font: 700 21px/1 BarlowSC, Arial, sans-serif; text-anchor: middle; fill: var(--white); }
-#stone { transition: transform .16s ease-in; }
+/* the list: what is here, in the order it stands on the page */
+.list { margin: 0; padding: 0; } .list h2 { font: 600 17px/1.2 Barlow, Arial, sans-serif; color: var(--soft); margin: 26px 0 0; display: block; padding-bottom: 8px; } .list h2:first-child { margin-top: 0; }
+.list a { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 0 14px; padding: 9px 0 10px; min-height: 64px; text-decoration: none; position: relative; }
+.list a::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 2px; background: var(--c); opacity: .75; filter: url(#rough); }
+.list .n { font-size: 86px; line-height: .42; color: var(--c); text-align: center; padding-top: 5px; height: 48px; } .list b { font: 700 27px/1.1 BarlowSC, Arial, sans-serif; display: block; } .list span span { font-size: 16px; line-height: 1.3; color: var(--soft); display: block; }
+.list i { font-style: normal; white-space: nowrap; }
+.list a:hover b, .list a:focus-visible b { color: var(--c); }
+.up { margin-left: auto; font: 600 16px/1 Barlow, Arial, sans-serif; padding: 14px 0; }
 main section { padding: 54px 0; scroll-margin-top: 8px; }
 h2 { font: 700 40px/1.05 BarlowSC, Arial, sans-serif; margin: 0 0 14px; display: flex; align-items: center; gap: 16px; }
 h2 .chalk { font-size: 132px; line-height: .5; width: 58px; flex: none; text-align: center; transform: rotate(-4deg); }
@@ -55,8 +57,8 @@ video { aspect-ratio: 16 / 9; }
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 34rem; } .phones img { border-radius: 16px; }
 ul { margin: 0 0 1em; padding: 0; list-style: none; max-width: 62ch; } li { padding: 9px 0 9px 34px; position: relative; } li::before { content: ""; position: absolute; left: 0; top: 17px; width: 18px; height: 5px; border-radius: 3px; background: var(--green); transform: rotate(-14deg); }
 footer { padding: 26px 0 60px; }
-@media (max-width: 54rem) { .top, .row { grid-template-columns: minmax(0, 1fr); } .hop { max-width: 21rem; margin-top: 14px; } main section { padding: 38px 0; } h1 { font-size: clamp(72px, 23vw, 130px); margin-bottom: 18px; } .row .text { order: 2; } h2 { font-size: 36px; } h2 .chalk { font-size: 112px; width: 46px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #stone { transition: none; } }
+@media (max-width: 54rem) { .top, .row { grid-template-columns: minmax(0, 1fr); } .list { margin-top: 16px; } main section { padding: 38px 0; } h1 { font-size: clamp(72px, 23vw, 130px); margin-bottom: 18px; } .row .text { order: 2; } h2 { font-size: 36px; } h2 .chalk { font-size: 112px; width: 46px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -66,58 +68,56 @@ footer { padding: 26px 0 60px; }
     <h1 class="chalk"><span>fresh's playground</span><span class="b">for ungifted kids</span></h1>
     <p class="lede">Free instruments for an M-VAVE FM-1 and an Android phone. You don't have to be good at it.</p>
   </div>
-  <svg class="hop" viewBox="-6 -10 412 798" role="navigation" aria-label="The projects">
-    <a href="#home" data-x="306" data-y="66"><path class="fill" d="M100 130A100 100 0 0 1 300 130Z"/><path class="line" stroke="var(--white)" d="M100 130A100 100 0 0 1 300 129L101 131"/><text class="n" x="200" y="86" fill="var(--white)" style="font-size:76px">home</text><text class="w" x="200" y="116">What you need</text></a>
-    <a href="#tape-four" data-x="272" data-y="232"><rect class="fill" x="100" y="131" width="200" height="130"/><path class="line" stroke="var(--green)" d="M102 131L299 133 298 260 101 259 103 130"/><text class="n" x="196" y="219" fill="var(--green)">6</text><text class="w" x="200" y="246">Tape Four</text></a>
-    <a href="#dco-8" data-x="372" data-y="362"><rect class="fill" x="202" y="261" width="198" height="130"/><path class="line" stroke="var(--red)" d="M204 262L399 260 400 391 203 390"/><text class="n" x="298" y="349" fill="var(--red)">5</text><text class="w" x="302" y="376">DCO-8</text></a>
-    <a href="#scan-8" data-x="174" data-y="362"><rect class="fill" x="0" y="261" width="200" height="130"/><path class="line" stroke="var(--blue)" d="M2 261L199 263 198 390 1 389 3 260"/><text class="n" x="96" y="343" fill="var(--blue)">4</text><text class="w" x="100" y="376">SCAN-8</text></a>
-    <a href="#triode" data-x="272" data-y="492"><rect class="fill" x="100" y="392" width="200" height="128"/><path class="line" stroke="var(--pink)" d="M101 392L300 393 299 520 100 519 102 391"/><text class="n" x="198" y="479" fill="var(--pink)">3</text><text class="w" x="200" y="506">TRIODE</text></a>
-    <a href="#next-8" data-x="272" data-y="622"><rect class="fill" x="100" y="522" width="200" height="128"/><path class="line" stroke="var(--white)" d="M102 521L99 649 299 651 301 521"/><text class="n" x="198" y="609" fill="var(--white)">2</text><text class="w" x="200" y="636">NEXT-8</text></a>
-    <a href="#apm-5" data-x="272" data-y="752"><rect class="fill" x="100" y="652" width="200" height="128"/><path class="line" stroke="var(--yellow)" d="M101 652L102 780 300 779 299 650"/><text class="n" x="198" y="739" fill="var(--yellow)">1</text><text class="w" x="200" y="766">APM-5</text></a>
-    <g id="stone" transform="translate(346 734)" aria-hidden="true"><ellipse cx="2" cy="7" rx="21" ry="13" fill="rgba(0,0,0,.35)"/><path d="M-20 1C-19-12-6-16 5-14 17-13 23-4 20 5 17 13 4 14-7 12-16 11-21 8-20 1Z" fill="#b9b3a6"/><path d="M-13-3C-9-9 0-11 8-9" stroke="#e2ddd0" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-  </svg>
+  <nav class="list" id="list" aria-label="What is here">
+    <h2>For the FM-1 and an Android phone together</h2>
+    <a href="#apm-5" style="--c:var(--yellow)"><span class="chalk n" aria-hidden="true">1</span><span><b>APM-5</b><span>Analog groovebox, after the <i>Yamaha AN200</i></span></span></a>
+    <a href="#next-8" style="--c:var(--white)"><span class="chalk n" aria-hidden="true">2</span><span><b>NEXT-8</b><span>Nineties groovebox, after the <i>Roland MC-303</i></span></span></a>
+    <a href="#triode" style="--c:var(--pink)"><span class="chalk n" aria-hidden="true">3</span><span><b>TRIODE</b><span>Groovebox with tubes, after the <i>Korg EMX-1</i></span></span></a>
+    <h2>For the FM-1 alone</h2>
+    <a href="#scan-8" style="--c:var(--blue)"><span class="chalk n" aria-hidden="true">4</span><span><b>SCAN-8</b><span>Wavetable synth, after the <i>PPG Wave 2.2</i></span></span></a>
+    <a href="#dco-8" style="--c:var(--red)"><span class="chalk n" aria-hidden="true">5</span><span><b>DCO-8</b><span>Eight-voice synth, after the <i>Kawai SX-240</i></span></span></a>
+    <h2>For the phone, to record it all</h2>
+    <a href="#tape-four" style="--c:var(--green)"><span class="chalk n" aria-hidden="true">6</span><span><b>Tape Four</b><span>Four-track cassette recorder</span></span></a>
+  </nav>
 </div></header>
 <main class="wrap">
+  <section id="need"><h2>What you need</h2>
+    <ul><li>An M-VAVE FM-1. Everything here is made for it.</li><li>An Android phone with USB-C and a cable that carries data, for the grooveboxes and Tape Four. SCAN-8 and DCO-8 also install from a computer.</li><li>A backup of what is on your FM-1 now. A new firmware can take the place of its sounds and patterns. The installers can put M-VAVE's own firmware back.</li></ul>
+    <p>All of it is free and the source is open. You install it at your own risk.</p></section>
   <section class="big" id="halfbox">
     <h2>HALFBOX, three old grooveboxes in two halves</h2>
     <p>The FM-1 is one half: it makes all of the sound and has keys and four knobs. The phone is the other: the whole front panel. One USB cable makes them one instrument.</p>
     <video controls playsinline preload="none" poster="img/halfbox.jpg" src="video/halfbox-film.mp4" width="1280" height="720"></video>
     <p class="small" style="margin-top:12px">35 seconds: electro house, acid techno and a rave, all played by the three boxes themselves.</p>
   </section>
-  <section id="apm-5" style="--c:var(--yellow)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">1</span>APM-5</h2><div class="row">
+  <section id="apm-5" style="--c:var(--yellow)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">1</span>APM-5<a class="up" href="#list">Back to the list</a></h2><div class="row">
     <video controls playsinline preload="none" poster="img/apm-5.jpg" src="video/apm-5-tutorial.mp4" width="1280" height="720"></video>
     <div class="text"><p>Analog modelling, after the Yamaha AN200. Five voices, three rhythm tracks, sixteen steps, and a slider that goes from one sound to another.</p><p>In the video: Live Wire, acid techno from an empty pattern to the drop.</p>
       <div class="go"><a class="btn" href="https://fresh10160-png.github.io/apm5/">Get APM-5</a><a class="btn o" href="https://fresh10160-png.github.io/apm5/emu/">Try the FM-1 half</a></div><p class="small">A test version: not yet tried on a real FM-1. The one before it is on the same page. <a href="https://github.com/fresh10160-png/apm5">Source</a></p></div></div></section>
-  <section id="next-8" style="--c:var(--white)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">2</span>NEXT-8</h2><div class="row">
+  <section id="next-8" style="--c:var(--white)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">2</span>NEXT-8<a class="up" href="#list">Back to the list</a></h2><div class="row">
     <video controls playsinline preload="none" poster="img/next-8.jpg" src="video/next-8-tutorial.mp4" width="1280" height="720"></video>
     <div class="text"><p>The nineties in a box, after the Roland MC-303. Eight parts, 28 voices, 69 tones, twelve drum kits, and a guide that waits until you have done what it says.</p><p>In the video: Warehouse, a breakbeat, a stab and a hoover.</p>
       <div class="go"><a class="btn" href="https://fresh10160-png.github.io/next-8/">Get NEXT-8</a><a class="btn o" href="https://fresh10160-png.github.io/next-8/emu/">Try the FM-1 half</a></div><p class="small">A test version: not yet tried on a real FM-1. <a href="https://github.com/fresh10160-png/next-8">Source</a></p></div></div></section>
-  <section id="triode" style="--c:var(--pink)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">3</span>TRIODE</h2><div class="row">
+  <section id="triode" style="--c:var(--pink)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">3</span>TRIODE<a class="up" href="#list">Back to the list</a></h2><div class="row">
     <video controls playsinline preload="none" poster="img/triode.jpg" src="video/triode-tutorial.mp4" width="1280" height="720"></video>
     <div class="text"><p>Drums, basses and two modelled tubes, after the Korg EMX-1. Nine drum parts, five synths, three effects, up to 128 steps.</p><p>In the video: Filament, electro house with a bass that growls.</p>
       <div class="go"><a class="btn" href="https://fresh10160-png.github.io/triode/">Get TRIODE</a><a class="btn o" href="https://fresh10160-png.github.io/triode/emu/">Try the FM-1 half</a></div><p class="small">A test version: not yet tried on a real FM-1. The one before it is on the same page. <a href="https://github.com/fresh10160-png/triode">Source</a></p></div></div></section>
-  <section id="scan-8" style="--c:var(--blue)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">4</span>SCAN-8</h2><div class="row">
+  <section id="scan-8" style="--c:var(--blue)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">4</span>SCAN-8<a class="up" href="#list">Back to the list</a></h2><div class="row">
     <img class="pic" src="img/scan-8.jpg" width="1600" height="1200" alt="SCAN-8: a wavetable drawn as a landscape of blue lines, and three of its screens">
     <div class="text"><p>A wavetable synth, after the PPG Wave 2.2. It lives on the FM-1 alone, no phone needed. Eight voices, 38 wavetables, 64 sounds, and patterns whose steps keep their own wave.</p>
       <div class="go"><a class="btn" href="https://fresh10160-png.github.io/wave8/install/">Install SCAN-8</a><a class="btn o" href="https://fresh10160-png.github.io/wave8/emu/">Play it in the browser</a></div><p class="small"><a href="https://fresh10160-png.github.io/wave8/manual/">Manual</a>, <a href="https://github.com/fresh10160-png/wave8">source</a></p></div></div></section>
-  <section id="dco-8" style="--c:var(--red)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">5</span>DCO-8</h2><div class="row">
+  <section id="dco-8" style="--c:var(--red)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">5</span>DCO-8<a class="up" href="#list">Back to the list</a></h2><div class="row">
     <img class="pic" src="img/dco-8.jpg" width="1600" height="1200" alt="DCO-8: eight red ramps coming into tune, and three of its screens">
     <div class="text"><p>An eight-voice synth, after the Kawai SX-240. It lives on the FM-1 alone. Two oscillators a voice off one crystal, an ensemble, two sounds at once, and eight memories that record what you play.</p>
       <p><audio controls preload="none" src="https://fresh10160-png.github.io/dco8/demo.mp3" style="width:100%" aria-label="Eight of DCO-8's sounds, 41 seconds"></audio></p>
       <div class="go"><a class="btn" href="https://fresh10160-png.github.io/dco8/">Get DCO-8</a><a class="btn o" href="https://fresh10160-png.github.io/dco8/emu/">Play it in the browser</a></div><p class="small">A test version: not yet tried on a real FM-1. <a href="https://fresh10160-png.github.io/dco8/manual/">Manual</a>, <a href="https://github.com/fresh10160-png/dco8">source</a></p></div></div></section>
-  <section id="tape-four" style="--c:var(--green)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">6</span>Tape Four</h2><div class="row">
+  <section id="tape-four" style="--c:var(--green)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">6</span>Tape Four<a class="up" href="#list">Back to the list</a></h2><div class="row">
     <div class="phones"><img class="pic" src="img/tape-four-rec.png" width="822" height="1738" alt="Tape Four recording track 1: a cassette, five knobs, four faders and the tape keys"><img class="pic" src="img/tape-four-play.png" width="822" height="1738" alt="Tape Four playing two tracks back"></div>
     <div class="text"><p>A four-track cassette recorder for Android. Plug the FM-1 in, press the red key, play. Then play over it, three more times.</p><p>Punch in and out, undo, tape sound and wobble. Takes the mix out as a 24-bit WAV, or each track by itself.</p>
       <div class="go"><a class="btn" href="tape-four/TapeFour-1.0.apk" download>Download the app</a><a class="btn o" href="https://github.com/ungiftedkids/tape-four">Source</a></div><p class="small">Android 10 or newer, 3.5 MB. Android asks you to allow installs from the browser.</p></div></div></section>
-  <section id="home"><h2>What you need</h2>
-    <ul><li>An M-VAVE FM-1. Everything here is made for it.</li><li>An Android phone with USB-C and a cable that carries data, for the grooveboxes and Tape Four. SCAN-8 and DCO-8 also install from a computer.</li><li>A backup of what is on your FM-1 now. A new firmware can take the place of its sounds and patterns. The installers can put M-VAVE's own firmware back.</li></ul>
-    <p>All of it is free and the source is open. You install it at your own risk.</p></section>
 </main>
 <footer class="wrap small"><p>Made by <a href="https://github.com/fresh10160-png">fresh</a>. The firmwares are built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. Yamaha, AN200, Roland, MC-303, Korg, EMX-1, PPG, Kawai, SX-240, M-VAVE and FM-1 are names of their owners; nothing here is affiliated with any of them, and none of their samples or patterns are in it.</p></footer>
 <script>
-/* the stone goes where you jump */
-const stone = document.getElementById("stone"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-for (const a of document.querySelectorAll(".hop a")) a.addEventListener("click", e => { stone.setAttribute("transform", `translate(${a.dataset.x} ${a.dataset.y})`); if (still) return; e.preventDefault(); const to = document.querySelector(a.getAttribute("href")); setTimeout(() => { to.scrollIntoView(); history.replaceState(null, "", a.getAttribute("href")); }, 260); });
 /* one video at a time */
 const V = [...document.querySelectorAll("video")]; for (const v of V) v.addEventListener("play", () => V.forEach(o => o !== v && o.pause()));
 </script>
