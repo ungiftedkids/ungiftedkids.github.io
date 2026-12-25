@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fresh's playground for ungifted kids</title>
+<meta name="description" content="Free instruments for an M-VAVE FM-1 and an Android phone: three grooveboxes, a wavetable synth and a four-track tape recorder.">
+<meta name="theme-color" content="#474d54">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="fresh's playground for ungifted kids">
+<meta property="og:description" content="Free instruments for an FM-1 and an Android phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ungiftedkids.github.io/">
+<meta property="og:image" content="https://ungiftedkids.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: Chalk; font-display: swap; src: url(fonts/ReenieBeanie.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/Barlow-400.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/Barlow-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 700; font-display: swap; src: url(fonts/BarlowSemiCondensed-700.woff2) format("woff2"); }
+:root { --ground: #474d54; --white: #f3f0e7; --yellow: #ffdc6b; --pink: #ff9db0; --blue: #9bd6ff; --green: #a9e4a0; --soft: #d9dbd9; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--white); font: 18px/1.55 Barlow, "Helvetica Neue", Arial, sans-serif; background-color: var(--ground);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62'/%3E%3C/filter%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1.6 0 0 -.95'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.55'/%3E%3Crect width='260' height='260' filter='url(%23w)' opacity='.35'/%3E%3C/svg%3E"); }
+a { color: inherit; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; border-radius: 4px; }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 20px; }
+.chalk { font-family: Chalk, "Comic Sans MS", cursive; font-weight: 400; line-height: .86; filter: url(#rough); }
+header { padding: 34px 0 10px; }
+.top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px 40px; align-items: center; }
+h1 { margin: 0 0 26px; font-size: clamp(72px, 11.2vw, 156px); transform: rotate(-2.5deg); transform-origin: 0 60%; }
+h1 span { display: block; } h1 .b { font-size: .66em; margin-top: .1em; color: var(--pink); }
+.lede { font-size: 21px; max-width: 30ch; margin: 0; }
+/* the hopscotch: the way to everything on the page */
+.hop { display: block; width: 100%; max-width: 27rem; margin: 0 auto; overflow: visible; }
+.hop .line { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+.hop a { text-decoration: none; } .hop .fill { fill: transparent; } .hop a:hover .fill, .hop a:focus-visible .fill { fill: rgba(255, 255, 255, .12); }
+.hop .n { font: 400 168px/1 Chalk, cursive; text-anchor: middle; filter: url(#rough); } .hop .w { font: 700 21px/1 BarlowSC, Arial, sans-serif; text-anchor: middle; fill: var(--white); }
+#stone { transition: transform .16s ease-in; }
+main section { padding: 54px 0; scroll-margin-top: 8px; }
+h2 { font: 700 40px/1.05 BarlowSC, Arial, sans-serif; margin: 0 0 14px; display: flex; align-items: center; gap: 16px; }
+h2 .chalk { font-size: 132px; line-height: .5; width: 58px; flex: none; text-align: center; transform: rotate(-4deg); }
+p { margin: 0 0 1em; max-width: 58ch; } .small { font-size: 16px; color: var(--soft); }
+.row { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px 40px; align-items: start; }
+.row .text { padding-top: 4px; }
+video, .pic { display: block; width: 100%; height: auto; background: #000; border-radius: 6px; box-shadow: 0 10px 22px -6px rgba(0, 0, 0, .55), 0 2px 3px rgba(0, 0, 0, .4); }
+video { aspect-ratio: 16 / 9; }
+.go { display: flex; flex-wrap: wrap; gap: 12px 14px; margin: 18px 0 14px; }
+.btn { font: 700 20px/1.1 BarlowSC, Arial, sans-serif; text-decoration: none; color: #26292d; background: var(--c, var(--yellow)); padding: 14px 20px 15px; min-height: 48px; border-radius: 4px; }
+.btn:hover { background: var(--white); } .btn.o { background: none; color: var(--white); box-shadow: inset 0 0 0 2.5px var(--c, var(--yellow)); } .btn.o:hover { background: rgba(255, 255, 255, .12); }
+.big p { font-size: 20px; }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 34rem; } .phones img { border-radius: 16px; }
+ul { margin: 0 0 1em; padding: 0; list-style: none; max-width: 62ch; } li { padding: 9px 0 9px 34px; position: relative; } li::before { content: ""; position: absolute; left: 0; top: 17px; width: 18px; height: 5px; border-radius: 3px; background: var(--green); transform: rotate(-14deg); }
+footer { padding: 26px 0 60px; }
+@media (max-width: 54rem) { .top, .row { grid-template-columns: minmax(0, 1fr); } .hop { max-width: 21rem; margin-top: 14px; } main section { padding: 38px 0; } h1 { font-size: clamp(72px, 23vw, 130px); margin-bottom: 18px; } .row .text { order: 2; } h2 { font-size: 36px; } h2 .chalk { font-size: 112px; width: 46px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #stone { transition: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" result="d"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5.5 3.75" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<header><div class="wrap top">
+  <div>
+    <h1 class="chalk"><span>fresh's playground</span><span class="b">for ungifted kids</span></h1>
+    <p class="lede">Free instruments for an M-VAVE FM-1 and an Android phone. You don't have to be good at it.</p>
+  </div>
+  <svg class="hop" viewBox="-6 -10 412 668" role="navigation" aria-label="The projects">
+    <a href="#home" data-x="306" data-y="66"><path class="fill" d="M100 130A100 100 0 0 1 300 130Z"/><path class="line" stroke="var(--white)" d="M100 130A100 100 0 0 1 300 129L101 131"/><text class="n" x="200" y="86" fill="var(--white)" style="font-size:76px">home</text><text class="w" x="200" y="116">What you need</text></a>
+    <a href="#tape-four" data-x="226" data-y="232"><rect class="fill" x="0" y="131" width="200" height="130"/><path class="line" stroke="var(--green)" d="M2 131L199 133 198 260 1 259 3 130"/><text class="n" x="96" y="219" fill="var(--green)">5</text><text class="w" x="100" y="246">Tape Four</text></a>
+    <a href="#scan-8" data-x="372" data-y="232"><rect class="fill" x="202" y="131" width="198" height="130"/><path class="line" stroke="var(--blue)" d="M204 132L399 130 400 261 203 260"/><text class="n" x="298" y="213" fill="var(--blue)">4</text><text class="w" x="302" y="246">SCAN-8</text></a>
+    <a href="#triode" data-x="272" data-y="362"><rect class="fill" x="100" y="262" width="200" height="128"/><path class="line" stroke="var(--pink)" d="M101 262L300 263 299 390 100 389 102 261"/><text class="n" x="198" y="349" fill="var(--pink)">3</text><text class="w" x="200" y="376">TRIODE</text></a>
+    <a href="#next-8" data-x="272" data-y="492"><rect class="fill" x="100" y="392" width="200" height="128"/><path class="line" stroke="var(--white)" d="M102 391L99 519 299 521 301 391"/><text class="n" x="198" y="479" fill="var(--white)">2</text><text class="w" x="200" y="506">NEXT-8</text></a>
+    <a href="#apm-5" data-x="272" data-y="622"><rect class="fill" x="100" y="522" width="200" height="128"/><path class="line" stroke="var(--yellow)" d="M101 522L102 650 300 649 299 520"/><text class="n" x="198" y="609" fill="var(--yellow)">1</text><text class="w" x="200" y="636">APM-5</text></a>
+    <g id="stone" transform="translate(346 604)" aria-hidden="true"><ellipse cx="2" cy="7" rx="21" ry="13" fill="rgba(0,0,0,.35)"/><path d="M-20 1C-19-12-6-16 5-14 17-13 23-4 20 5 17 13 4 14-7 12-16 11-21 8-20 1Z" fill="#b9b3a6"/><path d="M-13-3C-9-9 0-11 8-9" stroke="#e2ddd0" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  </svg>
+</div></header>
+<main class="wrap">
+  <section class="big" id="halfbox">
+    <h2>HALFBOX, three old grooveboxes in two halves</h2>
+    <p>The FM-1 is one half: it makes all of the sound and has keys and four knobs. The phone is the other: the whole front panel. One USB cable makes them one instrument.</p>
+    <video controls playsinline preload="none" poster="img/halfbox.jpg" src="video/halfbox-film.mp4" width="1280" height="720"></video>
+    <p class="small" style="margin-top:12px">35 seconds: electro house, acid techno and a rave, all played by the three boxes themselves.</p>
+  </section>
+  <section id="apm-5" style="--c:var(--yellow)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">1</span>APM-5</h2><div class="row">
+    <video controls playsinline preload="none" poster="img/apm-5.jpg" src="video/apm-5-tutorial.mp4" width="1280" height="720"></video>
+    <div class="text"><p>Analog modelling, after the Yamaha AN200. Five voices, three rhythm tracks, sixteen steps, and a slider that goes from one sound to another.</p><p>In the video: Live Wire, acid techno from an empty pattern to the drop.</p>
+      <div class="go"><a class="btn" href="https://fresh10160-png.github.io/apm5/">Get APM-5</a><a class="btn o" href="https://fresh10160-png.github.io/apm5/emu/">Try the FM-1 half</a></div><p class="small"><a href="https://github.com/fresh10160-png/apm5">Source</a></p></div></div></section>
+  <section id="next-8" style="--c:var(--white)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">2</span>NEXT-8</h2><div class="row">
+    <video controls playsinline preload="none" poster="img/next-8.jpg" src="video/next-8-tutorial.mp4" width="1280" height="720"></video>
+    <div class="text"><p>The nineties in a box, after the Roland MC-303. Eight parts, 28 voices, 69 tones, twelve drum kits, and a guide that waits until you have done what it says.</p><p>In the video: Warehouse, a breakbeat, a stab and a hoover.</p>
+      <div class="go"><a class="btn" href="https://github.com/fresh10160-png/next-8">See the source</a></div><p class="small">Not out yet: it is still being tried on a real FM-1.</p></div></div></section>
+  <section id="triode" style="--c:var(--pink)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">3</span>TRIODE</h2><div class="row">
+    <video controls playsinline preload="none" poster="img/triode.jpg" src="video/triode-tutorial.mp4" width="1280" height="720"></video>
+    <div class="text"><p>Drums, basses and two modelled tubes, after the Korg EMX-1. Nine drum parts, five synths, three effects, up to 128 steps.</p><p>In the video: Filament, electro house with a bass that growls.</p>
+      <div class="go"><a class="btn" href="https://fresh10160-png.github.io/triode/">Get TRIODE</a><a class="btn o" href="https://fresh10160-png.github.io/triode/emu/">Try the FM-1 half</a></div><p class="small"><a href="https://github.com/fresh10160-png/triode">Source</a></p></div></div></section>
+  <section id="scan-8" style="--c:var(--blue)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">4</span>SCAN-8</h2><div class="row">
+    <img class="pic" src="img/scan-8.jpg" width="1600" height="1200" alt="SCAN-8: a wavetable drawn as a landscape of blue lines, and three of its screens">
+    <div class="text"><p>A wavetable synth, after the PPG Wave 2.2. It lives on the FM-1 alone, no phone needed. Eight voices, 38 wavetables, 64 sounds, and patterns whose steps keep their own wave.</p>
+      <div class="go"><a class="btn" href="https://fresh10160-png.github.io/wave8/install/">Install SCAN-8</a><a class="btn o" href="https://fresh10160-png.github.io/wave8/emu/">Play it in the browser</a></div><p class="small"><a href="https://fresh10160-png.github.io/wave8/manual/">Manual</a>, <a href="https://github.com/fresh10160-png/wave8">source</a></p></div></div></section>
+  <section id="tape-four" style="--c:var(--green)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">5</span>Tape Four</h2><div class="row">
+    <div class="phones"><img class="pic" src="img/tape-four-rec.png" width="822" height="1738" alt="Tape Four recording track 1: a cassette, five knobs, four faders and the tape keys"><img class="pic" src="img/tape-four-play.png" width="822" height="1738" alt="Tape Four playing two tracks back"></div>
+    <div class="text"><p>A four-track cassette recorder for Android. Plug the FM-1 in, press the red key, play. Then play over it, three more times.</p><p>Punch in and out, undo, tape sound and wobble. Takes the mix out as a 24-bit WAV, or each track by itself.</p>
+      <div class="go"><a class="btn" href="tape-four/TapeFour-1.0.apk" download>Download the app</a><a class="btn o" href="https://github.com/ungiftedkids/tape-four">Source</a></div><p class="small">Android 10 or newer, 3.5 MB. Android asks you to allow installs from the browser.</p></div></div></section>
+  <section id="home"><h2>What you need</h2>
+    <ul><li>An M-VAVE FM-1. Everything here is made for it.</li><li>An Android phone with USB-C and a cable that carries data, for the grooveboxes and Tape Four. SCAN-8 also installs from a computer.</li><li>A backup of what is on your FM-1 now. A new firmware can take the place of its sounds and patterns. The installers can put M-VAVE's own firmware back.</li></ul>
+    <p>All of it is free and the source is open. You install it at your own risk.</p></section>
+</main>
+<footer class="wrap small"><p>Made by <a href="https://github.com/fresh10160-png">fresh</a>. The firmwares are built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. Yamaha, AN200, Roland, MC-303, Korg, EMX-1, PPG, M-VAVE and FM-1 are names of their owners; nothing here is affiliated with any of them, and none of their samples or patterns are in it.</p></footer>
+<script>
+/* the stone goes where you jump */
+const stone = document.getElementById("stone"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+for (const a of document.querySelectorAll(".hop a")) a.addEventListener("click", e => { stone.setAttribute("transform", `translate(${a.dataset.x} ${a.dataset.y})`); if (still) return; e.preventDefault(); const to = document.querySelector(a.getAttribute("href")); setTimeout(() => { to.scrollIntoView(); history.replaceState(null, "", a.getAttribute("href")); }, 260); });
+/* one video at a time */
+const V = [...document.querySelectorAll("video")]; for (const v of V) v.addEventListener("play", () => V.forEach(o => o !== v && o.pause()));
+</script>
+</body>
+</html>
