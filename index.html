@@ -54,6 +54,9 @@ p { margin: 0 0 1em; max-width: 58ch; } .small { font-size: 16px; color: var(--s
 .row .text { padding-top: 4px; }
 video, .pic { display: block; width: 100%; height: auto; background: #000; border-radius: 6px; box-shadow: 0 10px 22px -6px rgba(0, 0, 0, .55), 0 2px 3px rgba(0, 0, 0, .4); }
 video { aspect-ratio: 16 / 9; }
+.row.tall { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+.row.tall video { aspect-ratio: 9 / 16; }
+.row.tall .text { max-width: 34rem; }
 .go { display: flex; flex-wrap: wrap; gap: 12px 14px; margin: 18px 0 14px; }
 .btn { font: 700 20px/1.1 BarlowSC, Arial, sans-serif; text-decoration: none; color: #26292d; background: var(--c, var(--yellow)); padding: 14px 20px 15px; min-height: 48px; border-radius: 4px; }
 .btn:hover { background: var(--white); } .btn.o { background: none; color: var(--white); box-shadow: inset 0 0 0 2.5px var(--c, var(--yellow)); } .btn.o:hover { background: rgba(255, 255, 255, .12); }
@@ -61,7 +64,7 @@ video { aspect-ratio: 16 / 9; }
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 34rem; } .phones img { border-radius: 16px; }
 ul { margin: 0 0 1em; padding: 0; list-style: none; max-width: 62ch; } li { padding: 9px 0 9px 34px; position: relative; } li::before { content: ""; position: absolute; left: 0; top: 17px; width: 18px; height: 5px; border-radius: 3px; background: var(--green); transform: rotate(-14deg); }
 footer { padding: 26px 0 60px; }
-@media (max-width: 54rem) { .top, .row { grid-template-columns: minmax(0, 1fr); } .hop { max-width: 21rem; margin-top: 14px; } main section { padding: 38px 0; } h1 { font-size: clamp(72px, 23vw, 130px); margin-bottom: 18px; } .row .text { order: 2; } h2 { font-size: 36px; } h2 .chalk { font-size: 112px; width: 46px; } }
+@media (max-width: 54rem) { .top, .row, .row.tall { grid-template-columns: minmax(0, 1fr); } .hop { max-width: 21rem; margin-top: 14px; } main section { padding: 38px 0; } h1 { font-size: clamp(72px, 23vw, 130px); margin-bottom: 18px; } .row .text { order: 2; } h2 { font-size: 36px; } h2 .chalk { font-size: 112px; width: 46px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #stone { transition: none; } }
 </style>
 </head>
@@ -120,8 +123,8 @@ footer { padding: 26px 0 60px; }
     <video controls playsinline preload="none" poster="img/bitey-tutorial.jpg" src="video/bitey-tutorial.mp4" width="1280" height="720"></video>
     <div class="text"><p>Chords, drums and a sampler, warm and lo-fi. No FM-1 needed, a phone is enough. Seven keys that always fit together, eight pads, and a sampler that cuts any sound into eight bites.</p><p>In the video: Midnight Snack, one loop from an empty pattern. Follow it and the loop is yours.</p>
       <div class="go"><a class="btn" href="https://github.com/ungiftedkids/bitey/releases/download/v0.9.24/Bitey-0.9.24.apk" download>Download the app</a><a class="btn o" href="bitey/manual/">Read the manual</a></div><p class="small">Android 8 or newer, 22 MB. Android asks you to allow installs from the browser. <a href="https://github.com/ungiftedkids/bitey">Source</a></p></div></div></section>
-  <section id="flippin-clams" style="--c:var(--orange)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">8</span>Flippin Clams<a class="up" href="#top"><span>Back to the </span>top</a></h2><div class="row">
-    <video controls playsinline preload="none" poster="img/flippin-clams-tutorial.jpg" src="video/flippin-clams-tutorial.mp4" width="1280" height="720"></video>
+  <section id="flippin-clams" style="--c:var(--orange)"><h2><span class="chalk" style="color:var(--c)" aria-hidden="true">8</span>Flippin Clams<a class="up" href="#top"><span>Back to the </span>top</a></h2><div class="row tall">
+    <video controls playsinline preload="none" poster="img/flippin-clams-tutorial.jpg" src="video/flippin-clams-tutorial.mp4" width="720" height="1280"></video>
     <div class="text"><p>A sampler that slows any sound down, drowns it and cuts it into pads. No FM-1 needed, a phone is enough. Three faders do the work of twelve knobs, and the cuts fall where hits, chords and melody change.</p><p>Press rec, play four bars, and they go round. Takes out the sample, the loop, your four bars and every pad as WAV.</p><p>In the video: Overpass, four bars from the sample that is already in the app. Follow it and the loop is yours.</p><p class="small">A homage to the producer Clams Casino and the way he samples, not made or endorsed by him.</p>
       <div class="go"><a class="btn" href="https://github.com/fresh10160-png/flippin-clams/releases/download/v1.1/FlippinClams-1.1.apk" download>Download the app</a><a class="btn o" href="flippin-clams/manual/">Read the manual</a></div><p class="small">Android 10 or newer, 4 MB. Android asks you to allow installs from the browser. <a href="https://github.com/fresh10160-png/flippin-clams">Source</a></p></div></div></section>
   <section id="need"><h2>What you need<a class="up" href="#top"><span>Back to the </span>top</a></h2>
