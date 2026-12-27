@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""The manuals of the two apps, out of their own repositories: docs/MANUAL.md and its pictures become a page here.
+"""The manuals of the three apps, out of their own repositories: docs/MANUAL.md and its pictures become a page here.
 
-  tools/manual.py FM1_BASE TAPE_FOUR BITEY      the three checkouts; fm1-base's tools/manual_html.py turns the text into HTML
+  tools/manual.py FM1_BASE TAPE_FOUR BITEY FLIPPIN_CLAMS      the four checkouts; fm1-base's tools/manual_html.py turns the text into HTML
 
 MPL-2.0, as fm1-base."""
 import html, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
-HERE = Path(__file__).resolve().parents[1]; base, four, bitey = map(Path, sys.argv[1:4])
+HERE = Path(__file__).resolve().parents[1]; base, four, bitey, clams = map(Path, sys.argv[1:5])
 LOOK = {"tape-four": ("Tape Four", four, "#tape-four", "a four-track cassette recorder for Android and the M-VAVE FM-1", "--paper: #f6efe0; --sheet: #e9dfca; --rule: #cdbfa3; --ink: #1f2a27; --muted: #55605a;", "--hot: #ef5a3c; --hot-t: #f4cfc4; --cool: #2e857f; --cool-t: #c3d8d2;", "--hot-ink: #a5341c;", "light"),
-        "bitey": ("Bitey", bitey, "#bitey", "chords, drums and a sampler for an Android phone", "--paper: #fff6e6; --sheet: #f6e8d2; --rule: #dccbb4; --ink: #423649; --muted: #70576b;", "--hot: #df6c92; --hot-t: #fbd9e3; --cool: #94ddc4; --cool-t: #d6f0e6;", "--hot-ink: #a24166;", "light")}
+        "bitey": ("Bitey", bitey, "#bitey", "chords, drums and a sampler for an Android phone", "--paper: #fff6e6; --sheet: #f6e8d2; --rule: #dccbb4; --ink: #423649; --muted: #70576b;", "--hot: #df6c92; --hot-t: #fbd9e3; --cool: #94ddc4; --cool-t: #d6f0e6;", "--hot-ink: #a24166;", "light"),
+        "flippin-clams": ("Flippin Clams", clams, "#flippin-clams", "a sampler for an Android phone", "--paper: #f3eff1; --sheet: #e5dde2; --rule: #c9bdc5; --ink: #2a2632; --muted: #645a69;", "--hot: #df6a34; --hot-t: #f8d9c9; --cool: #6d6270; --cool-t: #ddd6de;", "--hot-ink: #a2441b;", "light")}
 CSS = """body { font-family: Barlow, "Helvetica Neue", Helvetica, Arial, sans-serif; }
 /* the pictures as in the manuals of the other five */
 figure.shot { flex-basis: 100%; } figure.shot img { width: 100%; image-rendering: auto; border-radius: 8px; box-shadow: none; } figcaption { max-width: none; }
 td:first-child { font-weight: 600; padding-right: 1.2rem; }
 """
-PHONE = {"bitey": "", "tape-four": ".figs { flex-wrap: nowrap; gap: 14px; } figure.shot { flex: 0 1 300px; min-width: 0; }\n"}   # two phones held upright, side by side
+PHONE = {"bitey": "", "tape-four": ".figs { flex-wrap: nowrap; gap: 14px; } figure.shot { flex: 0 1 300px; min-width: 0; }\n"}; PHONE["flippin-clams"] = PHONE["tape-four"]   # two phones held upright, side by side
 for d, (name, repo, at, what, paper, hot, hotink, scheme) in LOOK.items():
     out = HERE / d / "manual"; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); src = repo / "docs/MANUAL.md"; md = src.read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as t:
