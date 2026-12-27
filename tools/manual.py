@@ -9,9 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]; base, four, bitey = map(Path, sys.argv[1:4])
 LOOK = {"tape-four": ("Tape Four", four, "#tape-four", "a four-track cassette recorder for Android and the M-VAVE FM-1", "--paper: #f6efe0; --sheet: #e9dfca; --rule: #cdbfa3; --ink: #1f2a27; --muted: #55605a;", "--hot: #ef5a3c; --hot-t: #f4cfc4; --cool: #2e857f; --cool-t: #c3d8d2;", "--hot-ink: #a5341c;", "light"),
         "bitey": ("Bitey", bitey, "#bitey", "chords, drums and a sampler for an Android phone", "--paper: #fff6e6; --sheet: #f6e8d2; --rule: #dccbb4; --ink: #423649; --muted: #70576b;", "--hot: #df6c92; --hot-t: #fbd9e3; --cool: #94ddc4; --cool-t: #d6f0e6;", "--hot-ink: #a24166;", "light")}
-CSS = """@font-face { font-family: Barlow; font-weight: 400; src: url(../../fonts/Barlow-400.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Barlow; font-weight: 600 700; src: url(../../fonts/Barlow-600.woff2) format("woff2"); font-display: swap; }
-body { font-family: Barlow, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+CSS = """body { font-family: Barlow, "Helvetica Neue", Helvetica, Arial, sans-serif; }
 /* the pictures as in the manuals of the other five */
 figure.shot { flex-basis: 100%; } figure.shot img { width: 100%; image-rendering: auto; border-radius: 8px; box-shadow: none; } figcaption { max-width: none; }
 td:first-child { font-weight: 600; padding-right: 1.2rem; }
@@ -27,7 +25,7 @@ for d, (name, repo, at, what, paper, hot, hotink, scheme) in LOOK.items():
         s, n = re.subn(p, lambda m: r, s, count=1, flags=re.S); assert n == 1, p
     one(r"--paper: #\w+; --sheet: #\w+; --rule: #\w+; --ink: #\w+; --muted: #\w+;", paper); one(r"--hot: #\w+; --hot-t: #\w+; --cool: #\w+; --cool-t: #\w+;", hot); one(r"--hot-ink: #\w+;", hotink); one(r"color-scheme: light;", f"color-scheme: {scheme};")
     one(r"</style>", CSS + PHONE[d] + "</style>")
-    one(r'<meta name="description"[^>]*>', f'<meta name="description" content="{html.escape("The manual for " + name + ", " + what + ".", quote=True)}">\n<link rel="icon" href="../../img/icon.svg">')
+    one(r'<meta name="description"[^>]*>', f'<meta name="description" content="{html.escape("The manual for " + name + ", " + what + ".", quote=True)}">\n<link rel="icon" href="../../img/icon.svg">\n<style id="fonts"></style>')
     one(r'<header class="site">.*?</header>', f'<header class="site"><a class="home" href="../../{at}">{name}</a><nav><a href="../../">Playground</a><a href="./" aria-current="page">Manual</a><a href="https://github.com/ungiftedkids/{d}">Source</a></nav></header>')
     heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', s); assert heads[0][0] == "install", heads
     one(r'<h2 id="install">', '<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2><ol>' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads) + '</ol></nav>\n<h2 id="install">')
