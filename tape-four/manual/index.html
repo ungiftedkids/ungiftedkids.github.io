@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual · Tape Four</title>
+<meta name="description" content="The manual for Tape Four, a four-track cassette recorder for Android and the M-VAVE FM-1.">
+<link rel="icon" href="../../img/icon.svg">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #f6efe0; --sheet: #e9dfca; --rule: #cdbfa3; --ink: #1f2a27; --muted: #55605a;
+  --hot: #ef5a3c; --hot-t: #f4cfc4; --cool: #2e857f; --cool-t: #c3d8d2;
+  --hot-ink: #a5341c;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@font-face { font-family: Barlow; font-weight: 400; src: url(../../fonts/Barlow-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600 700; src: url(../../fonts/Barlow-600.woff2) format("woff2"); font-display: swap; }
+body { font-family: Barlow, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+/* the pictures as in the manuals of the other five */
+figure.shot { flex-basis: 100%; } figure.shot img { width: 100%; image-rendering: auto; border-radius: 8px; box-shadow: none; } figcaption { max-width: none; }
+td:first-child { font-weight: 600; padding-right: 1.2rem; }
+.figs { flex-wrap: nowrap; gap: 14px; } figure.shot { flex: 0 1 300px; min-width: 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<header class="site"><a class="home" href="../../#tape-four">Tape Four</a><nav><a href="../../">Playground</a><a href="./" aria-current="page">Manual</a><a href="https://github.com/ungiftedkids/tape-four">Source</a></nav></header>
+<main id="content" tabindex="-1"><h1>Manual</h1>
+<p class="lede">Tape Four is a four-track cassette recorder for Android, with a USB synth as its input. Made for the M-VAVE FM-1, whatever firmware it runs.</p>
+<div class="figs"><figure class="shot"><img src="recording.png" alt="Recording track 1" loading="lazy"><figcaption>Recording track 1</figcaption></figure><figure class="shot"><img src="playing.png" alt="Playing two tracks back" loading="lazy"><figcaption>Playing two tracks back</figcaption></figure></div>
+<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2><ol><li><a href="#install">Install</a></li><li><a href="#first-minutes">First minutes</a></li><li><a href="#the-controls">The controls</a></li><li><a href="#sounds">Sounds</a></li><li><a href="#recording">Recording</a></li><li><a href="#effects-and-the-finish">Effects and the finish</a></li><li><a href="#saving-and-files">Saving and files</a></li><li><a href="#with-other-gear">With other gear</a></li></ol></nav>
+<h2 id="install">Install</h2>
+<ol><li><a href="https://github.com/ungiftedkids/tape-four/releases/latest">Download the app</a> and open the file. Android asks you to allow installs from the browser. It needs Android 10 or newer.</li><li>Open it and allow the microphone. Android treats a USB synth like one.</li></ol>
+<p>Nothing changes on the FM-1.</p>
+<h2 id="first-minutes">First minutes</h2>
+<ol><li>Plug the FM-1 into the phone and switch it on. Its name lights up at the top left, and you hear it through the phone.</li><li>Press the red key and play. The first take goes on track 1.</li><li>Press stop, press it again to go back to the start, and touch the round key beside the 2: that arms track 2.</li><li>Press the red key again. You hear the first track while you play the second. Twice more, and the tape is full.</li></ol>
+<h2 id="the-controls">The controls</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: The controls (Control, What it does)"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td>Top left</td><td>the synth on the cable and how loud it comes in. Tap it to allow audio input</td></tr><tr><td>Top right</td><td>where you listen: the phone's speaker, headphones, Bluetooth. The three dots: export, overdub timing, erase</td></tr><tr><td>The cassette</td><td>your tapes: a new one, another one, rename, delete</td></tr><tr><td>INPUT</td><td>how loud the synth goes onto the tape. The display says when it is too loud</td></tr><tr><td>MONITOR</td><td>how loud you hear the synth now; the key under it switches it off</td></tr><tr><td>TAPE, WOBBLE</td><td>the sound of the tape, from clean to worn, and how unsteadily it runs</td></tr><tr><td>VOLUME</td><td>how loud the phone plays. With the FM-1 plugged in the phone's volume keys turn it too</td></tr><tr><td>Each track</td><td>the round key that arms it, pan, mute and fader</td></tr><tr><td>The keys</td><td>record, play, rewind, forward, stop. Stop once more goes to the start</td></tr></tbody></table></div>
+<p>Drag a knob up or down. Two quick taps bring it back to where it stood at first. Touch the tape on the display to go to that place.</p>
+<h2 id="sounds">Sounds</h2>
+<p>The FM-1 plays through the phone, also when nothing is recorded, and with the screen off. Turn it off in the notification.</p>
+<p>It mixes everything the phone plays into it back into its own USB signal, so the phone never sends sound to the synth: listen on the phone's speaker or its headphones. Bluetooth arrives late, better for listening than for playing.</p>
+<h2 id="recording">Recording</h2>
+<ul><li><strong>A tape</strong> has four tracks and 15 minutes, one side of a C30.</li><li><strong>Which track</strong>: touch the round key beside its number. The display says where REC goes.</li><li><strong>Punch in and out</strong>: while the tape plays, press the red key where the new part begins and again where it ends. What was there before is replaced, with a short crossfade at both ends; the tape plays on.</li><li><strong>UNDO</strong>, on the display when the tape stands, takes the last take back. Once more, and it is there again.</li><li><strong>In time</strong>: the phone measures its own delay and moves each take back by that much. If overdubs still sound late or early, the three dots, Overdub timing moves the next ones.</li></ul>
+<h2 id="effects-and-the-finish">Effects and the finish</h2>
+<p>TAPE and WOBBLE work on the whole mix as it plays. The tracks on the tape stay clean, so you can change your mind later.</p>
+<h2 id="saving-and-files">Saving and files</h2>
+<p>Everything is kept as you go, each tape with its own mix. The three dots have the way out:</p>
+<ul><li><strong>Export mix</strong>: one 24-bit WAV with the faders, the pans and the tape sound.</li><li><strong>Export tracks</strong>: a clean WAV of each track.</li></ul>
+<p>They land in Music / Tape Four on the phone, and Share sends them on. <strong>Erase track</strong> empties the one chosen for recording; that cannot be undone.</p>
+<h2 id="with-other-gear">With other gear</h2>
+<p>Tape Four looks for the FM-1 first. If there is none, it takes another USB synth or sound card that the phone knows.</p>
+<p>Tape Four is not affiliated with M-VAVE.</p>
+</main>
+</div>
+</body>
+</html>

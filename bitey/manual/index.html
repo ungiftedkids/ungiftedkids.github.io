@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual · Bitey</title>
+<meta name="description" content="The manual for Bitey, chords, drums and a sampler for an Android phone.">
+<link rel="icon" href="../../img/icon.svg">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fff6e6; --sheet: #f6e8d2; --rule: #dccbb4; --ink: #423649; --muted: #70576b;
+  --hot: #df6c92; --hot-t: #fbd9e3; --cool: #94ddc4; --cool-t: #d6f0e6;
+  --hot-ink: #a24166;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@font-face { font-family: Barlow; font-weight: 400; src: url(../../fonts/Barlow-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600 700; src: url(../../fonts/Barlow-600.woff2) format("woff2"); font-display: swap; }
+body { font-family: Barlow, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+/* the pictures as in the manuals of the other five */
+figure.shot { flex-basis: 100%; } figure.shot img { width: 100%; image-rendering: auto; border-radius: 8px; box-shadow: none; } figcaption { max-width: none; }
+td:first-child { font-weight: 600; padding-right: 1.2rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<header class="site"><a class="home" href="../../#bitey">Bitey</a><nav><a href="../../">Playground</a><a href="./" aria-current="page">Manual</a><a href="https://github.com/ungiftedkids/bitey">Source</a></nav></header>
+<main id="content" tabindex="-1"><h1>Manual</h1>
+<p class="lede">Bitey is a chord machine, a drum machine and a sampler for an Android phone, warm, mellow and lo-fi. No FM-1 needed, a phone is enough.</p>
+<div class="figs"><figure class="shot"><img src="keys.png" alt="Keys: the chord&#x27;s name, the stick, four knobs, four chords and seven keys" loading="lazy"><figcaption>1 Keys</figcaption></figure></div>
+<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2><ol><li><a href="#install">Install</a></li><li><a href="#first-minutes">First minutes</a></li><li><a href="#the-controls">The controls</a></li><li><a href="#sounds">Sounds</a></li><li><a href="#patterns-and-steps">Patterns and steps</a></li><li><a href="#one-loop-from-an-empty-pattern">One loop, from an empty pattern</a></li><li><a href="#songs">Songs</a></li><li><a href="#effects-and-the-finish">Effects and the finish</a></li><li><a href="#saving-and-files">Saving and files</a></li><li><a href="#with-other-gear">With other gear</a></li></ol></nav>
+<h2 id="install">Install</h2>
+<ol><li><a href="https://ungiftedkids.github.io/#bitey">Download the app</a> and open the file. Android asks you to allow installs from the browser. It needs Android 8 or newer.</li><li>Open it and turn the phone on its side.</li></ol>
+<p>No account, no ads, no internet permission. Bitey asks for the microphone when you record a sound, and for your audio when you open All audio; everything else works without.</p>
+<h2 id="first-minutes">First minutes</h2>
+<ol><li>Press Play. Four chords and a beat go round.</li><li>On <strong>1 Keys</strong> press the keys, or slide from one to the next. All seven belong to one key, so nothing you press is wrong. Pull the stick and the chord changes for as long as you hold it.</li><li>Tap the pink knob and choose another sound.</li><li>On <strong>3 Bitey</strong> tap the eight faces. Marmalade, a loop of its own, is there from the start.</li></ol>
+<p>The ? key says the same about the screen you are on.</p>
+<h2 id="the-controls">The controls</h2>
+<p>The top row is always there: the four screens, the tempo, Master, Play, ? and the arrow that saves.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: The controls (Screen, What is on it)"><table><thead><tr><th>Screen</th><th>What is on it</th></tr></thead><tbody><tr><td>1 Keys</td><td>the chord's name; four knobs, Sound, Key, Playing and Effect; four places for chords, A to D; Hold, seven keys and Pattern; the stick</td></tr><tr><td>2 Drums</td><td>eight pads; the pad's sound with Import, Settings, Mute, Swing; how hard a hit is; Rhythm, Warm; the steps</td></tr><tr><td>3 Bitey</td><td>the sound with its cuts, Hold, In time, Load; eight faces; Settings, Volume; the steps</td></tr><tr><td>4 Song</td><td>the parts in a row, then the loop; Bounce, New part, Undo</td></tr></tbody></table></div>
+<p><strong>The stick.</strong> Pull it to change a chord for a moment: 7, maj7, 9, sus4, sus2, dim, aug, or minor and major swapped. Tap a label on the ring to lock that direction, tap the centre to let it go.</p>
+<p><strong>The tempo.</strong> Tap it: six to choose from, one or ten up or down, or Tap the beat here.</p>
+<p><strong>The steps</strong> are the same on all screens: 16 to a page, four pages, A to D. + turns a page on, the first time as a copy of the one before, and − turns it off. Its letter opens it. Follow moves the view with the music. Hold a page and the one you see is copied into it.</p>
+<h2 id="sounds">Sounds</h2>
+<ul><li><strong>Keys</strong> has 22: pianos, an organ, bells and mallets, guitars, pads, a choir, synths. Tap the pink knob.</li><li><strong>Drums</strong> come with a kit. Import puts a sound of yours on the chosen pad, at most its first six seconds. Kit sound, in Settings, brings the old one back.</li><li><strong>Bitey</strong> takes a file, six seconds from the microphone, or Marmalade, a loop of its own. It finds the hits, the tempo and where the music moves, and cuts eight bites there. <strong>In time</strong> fits them to the song's tempo and keeps their pitch; off, they play as recorded.</li></ul>
+<p><strong>Settings</strong>, for a pad or a bite: level, pan, decay, tone, reverb, delay, and the pitch in half steps.</p>
+<p><strong>Choose a sound</strong> opens wherever you load a file: what you used last, folders you add, all audio on the phone, or Android's own picker. Tap a sound to hear it as it will play in the song, then Use it. Hold it to take it at once.</p>
+<div class="figs"><figure class="shot"><img src="browser.png" alt="Choose a sound: folders at the left, each sound with its shape, its kind and its length" loading="lazy"><figcaption>Choose a sound</figcaption></figure></div>
+<h2 id="patterns-and-steps">Patterns and steps</h2>
+<ul><li><strong>Chords.</strong> Tap A, B, C or D, then a key: that place now holds this chord. For a seventh or a ninth lock the stick first. <strong>Pattern</strong> opens the steps: choose A to D or Rest and tap where it plays. Step makes them quarters, eighths or sixteenths, Gate says how long a chord is held, Swing how late the second ones come. Presets has four rhythms.</li><li><strong>How they are played</strong> is up to the yellow knob: as a chord, strummed, as an arpeggio, or Pulse, a rhythm of its own.</li><li><strong>Drums.</strong> Pick a pad, then tap or drag across the steps, soft, normal or accented. Rhythm sets a whole beat: Dust, House, Break, Half-time or Empty.</li><li><strong>Bites.</strong> Tap a face, then steps; tap a step again to empty it.</li></ul>
+<div class="figs"><figure class="shot"><img src="drums.png" alt="Drums: eight pads and their steps" loading="lazy"><figcaption>2 Drums</figcaption></figure></div>
+<p><strong>Play along.</strong> While the song plays, chords you press land in time by themselves. Bitey's faces take several fingers at once.</p>
+<p><strong>The filter.</strong> Drag across Bitey's waveform: to the left the top goes, to the right the bottom. Let go and it opens again. With Hold on it stays where you leave it; a tap on the waveform opens it.</p>
+<div class="figs"><figure class="shot"><img src="sampler.png" alt="Bitey: the sound with its eight cuts, the faces and the steps" loading="lazy"><figcaption>3 Bitey</figcaption></figure></div>
+<h2 id="one-loop-from-an-empty-pattern">One loop, from an empty pattern</h2>
+<p>The <a href="https://ungiftedkids.github.io/#bitey">film</a> makes Midnight Snack in under a minute, a layer at a time:</p>
+<ol><li><strong>Start.</strong> 4 Song, New part: every step is empty. Tempo: 120.</li><li><strong>Beat.</strong> 2 Drums, Rhythm, House. Press Play to hear it, then stop.</li><li><strong>Chords.</strong> 1 Keys. The pink knob: Dub Stab. The yellow knob: Pulse. A is Am9 already. B, 7 on the ring, Dm: D7. C, 9, F: Fmaj9. D, 7, Em: E7. Then Pattern, Presets, Four chords: one bar for each. Play, then stop.</li><li><strong>Hook.</strong> 3 Bitey. Tap a face, then its step: face 5 on step 3, 4 on 6, 3 on 9, 7 on 11, 3 on 14. Play.</li></ol>
+<h2 id="songs">Songs</h2>
+<p>A loop has at most 64 steps. <strong>4 Song</strong> makes a song out of loops:</p>
+<ol><li><strong>Bounce</strong> puts the loop on the end of the song, chords, drums and bites together. Bounce again to have it twice.</li><li><strong>New part</strong> empties the steps; sounds, key and tempo stay. Make the next loop and bounce that. The end of one part rings on into the next.</li><li><strong>Play song</strong> plays the parts, then goes on into the loop.</li></ol>
+<p>Tap a part to play from there, drag it to move it. Hold it and let go: Edit steps brings its steps back, Copy, Delete. Tap Loop to hear only the loop. Undo takes back the last of these. A song has at most 26 parts and five minutes.</p>
+<div class="figs"><figure class="shot"><img src="song.png" alt="Song: three parts in a row and the loop after them" loading="lazy"><figcaption>4 Song</figcaption></figure></div>
+<h2 id="effects-and-the-finish">Effects and the finish</h2>
+<ul><li><strong>Effect</strong>, the lilac knob: chorus, reverb and delay for the chords alone, their tone and their bass.</li><li><strong>Warm</strong>, on Drums, rounds every pad by its sound. Drag it for more, tap it to compare.</li><li><strong>Master</strong> colours the whole mix: Clean, Warm or Dusty. Amount is how much, Body how hard the drums are driven, Pump how far the rest ducks under the kick. Reverb and Delay name the machines that Drums and Bitey send to. Below are the three levels and an ON key for each.</li></ul>
+<p>What Master and Warm have no key for is always there: old samplers' grain on drums and bites, and a mixing desk with a limiter behind everything.</p>
+<div class="figs"><figure class="shot"><img src="master.png" alt="Master: the colour, its amount, and the three levels" loading="lazy"><figcaption>Master</figcaption></figure></div>
+<h2 id="saving-and-files">Saving and files</h2>
+<p>Your song is kept as you play. The arrow has the rest:</p>
+<ul><li><strong>WAV</strong> of the song or of the loop, 48 kHz, with the master. <strong>MIDI</strong> of the loop: its chords, drums and bites.</li><li><strong>Save as new song</strong> keeps this version, <strong>Open a song</strong> goes back to one. What you played until then is kept first.</li></ul>
+<h2 id="with-other-gear">With other gear</h2>
+<p>Bitey plays through whatever the phone plays through. Bluetooth is late, so use the speaker or a cable when you play by hand. Pull the headphones out and it stops.</p>
+<p>The piano is <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> by Alexander Holm, CC BY 3.0, resampled, trimmed and levelled for Bitey.</p>
+</main>
+</div>
+</body>
+</html>
